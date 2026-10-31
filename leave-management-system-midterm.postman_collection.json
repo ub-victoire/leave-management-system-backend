@@ -1,401 +1,3543 @@
 {
-	"info": {
-		"_postman_id": "d6b4d93b-c124-40b2-b1b2-77d5134330e0",
-		"name": "leave-management-system-midterm",
-		"description": "Mid-term project exam for Leave Management System. Student: Ushindi Bihame Victoire (27269).",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-	},
-	"item": [
-		{
-			"name": "Step 0: Seed Data",
-			"item": [
-				{
-					"name": "POST Save Team",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"teamNumber\": 1,\n    \"name\": \"Engineering\"\n}",
-							"options": { "raw": { "language": "json" } }
-						},
-						"url": {
-							"raw": "{{lms}}/api/teams/save",
-							"host": ["{{lms}}"],
-							"path": ["api", "teams", "save"]
-						}
-					}
-				},
-				{
-					"name": "POST Save LeaveType",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"name\": \"Annual Leave\"\n}",
-							"options": { "raw": { "language": "json" } }
-						},
-						"url": {
-							"raw": "{{lms}}/api/leave-types/save",
-							"host": ["{{lms}}"],
-							"path": ["api", "leave-types", "save"]
-						}
-					}
-				},
-				{
-					"name": "POST Save Employee",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"firstName\": \"Alice\",\n    \"lastName\": \"Uwimana\",\n    \"staffNumber\": \"EMP-0042\",\n    \"email\": \"alice@company.com\",\n    \"jobTitle\": \"Developer\"\n}",
-							"options": { "raw": { "language": "json" } }
-						},
-						"url": {
-							"raw": "{{lms}}/api/employees/save",
-							"host": ["{{lms}}"],
-							"path": ["api", "employees", "save"]
-						}
-					}
-				},
-				{
-					"name": "POST Save Manager",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"email\": \"john@company.com\",\n    \"team\": {\n        \"id\": \"PASTE_TEAM_ID_HERE\"\n    }\n}",
-							"options": { "raw": { "language": "json" } }
-						},
-						"url": {
-							"raw": "{{lms}}/api/managers/save",
-							"host": ["{{lms}}"],
-							"path": ["api", "managers", "save"]
-						}
-					}
-				},
-				{
-					"name": "POST Save LeaveRequest",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"startDate\": \"2026-10-15\",\n    \"days\": 3,\n    \"reason\": \"Family trip\",\n    \"status\": \"APPROVED\",\n    \"employee\": {\n        \"id\": \"PASTE_EMPLOYEE_ID_HERE\"\n    },\n    \"manager\": {\n        \"id\": \"PASTE_MANAGER_ID_HERE\"\n    }\n}",
-							"options": { "raw": { "language": "json" } }
-						},
-						"url": {
-							"raw": "{{lms}}/api/leave-requests/save",
-							"host": ["{{lms}}"],
-							"path": ["api", "leave-requests", "save"]
-						}
-					}
-				}
-			]
-		},
-		{
-			"name": "Part B: Derived Queries",
-			"item": [
-				{
-					"name": "B1 - Get Employees by Last Name",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/employees/by-last-name?lastName=uwimana",
-							"host": ["{{lms}}"],
-							"path": ["api", "employees", "by-last-name"],
-							"query": [
-								{ "key": "lastName", "value": "uwimana" }
-							]
-						}
-					}
-				},
-				{
-					"name": "B2 - Get Leave Requests by Status",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/leave-requests/by-status?status=SUBMITTED",
-							"host": ["{{lms}}"],
-							"path": ["api", "leave-requests", "by-status"],
-							"query": [
-								{ "key": "status", "value": "SUBMITTED" }
-							]
-						}
-					}
-				},
-				{
-					"name": "B3 - Get Leave Requests between Dates",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/leave-requests/between?start=2026-10-01&end=2026-10-31",
-							"host": ["{{lms}}"],
-							"path": ["api", "leave-requests", "between"],
-							"query": [
-								{ "key": "start", "value": "2026-10-01" },
-								{ "key": "end", "value": "2026-10-31" }
-							]
-						}
-					}
-				}
-			]
-		},
-		{
-			"name": "Part C: JPQL Queries",
-			"item": [
-				{
-					"name": "C1 - Managers by Leave Type",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/managers/by-leave-type?name=annual",
-							"host": ["{{lms}}"],
-							"path": ["api", "managers", "by-leave-type"],
-							"query": [
-								{ "key": "name", "value": "annual" }
-							]
-						}
-					}
-				},
-				{
-					"name": "C2 - Free Teams",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/teams/free",
-							"host": ["{{lms}}"],
-							"path": ["api", "teams", "free"]
-						}
-					}
-				},
-				{
-					"name": "C3 - Unused Leave Types",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/leave-types/unused",
-							"host": ["{{lms}}"],
-							"path": ["api", "leave-types", "unused"]
-						}
-					}
-				},
-				{
-					"name": "C4 - Employees of Manager (Success)",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/employees/of-manager/PASTE_MANAGER_ID_HERE",
-							"host": ["{{lms}}"],
-							"path": ["api", "employees", "of-manager", "PASTE_MANAGER_ID_HERE"]
-						}
-					}
-				},
-				{
-					"name": "C4 - Employees of Manager (Fail 404)",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/employees/of-manager/00000000-0000-0000-0000-000000000000",
-							"host": ["{{lms}}"],
-							"path": ["api", "employees", "of-manager", "00000000-0000-0000-0000-000000000000"]
-						}
-					}
-				}
-			]
-		},
-		{
-			"name": "Part D: Business Rules",
-			"item": [
-				{
-					"name": "D1 - Safe Save (Fail 400 Past Date)",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"startDate\": \"2020-01-01\",\n    \"days\": 2,\n    \"reason\": \"Test\",\n    \"employee\": { \"id\": \"PASTE_EMPLOYEE_ID_HERE\" },\n    \"manager\": { \"id\": \"PASTE_MANAGER_ID_HERE\" }\n}",
-							"options": { "raw": { "language": "json" } }
-						},
-						"url": {
-							"raw": "{{lms}}/api/leave-requests/save",
-							"host": ["{{lms}}"],
-							"path": ["api", "leave-requests", "save"]
-						}
-					}
-				},
-				{
-					"name": "D2 - Status Flow (Fail 400)",
-					"request": {
-						"method": "PATCH",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/leave-requests/PASTE_APPROVED_REQUEST_ID/status?status=SUBMITTED",
-							"host": ["{{lms}}"],
-							"path": ["api", "leave-requests", "PASTE_APPROVED_REQUEST_ID", "status"],
-							"query": [
-								{ "key": "status", "value": "SUBMITTED" }
-							]
-						}
-					}
-				},
-				{
-					"name": "D3 - Add Leave Type to Manager",
-					"request": {
-						"method": "PUT",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/managers/PASTE_MANAGER_ID_HERE/leave-types/PASTE_LEAVETYPE_ID_HERE",
-							"host": ["{{lms}}"],
-							"path": ["api", "managers", "PASTE_MANAGER_ID_HERE", "leave-types", "PASTE_LEAVETYPE_ID_HERE"]
-						}
-					}
-				},
-				{
-					"name": "D4 - Move Manager to Team (Fail 409)",
-					"request": {
-						"method": "PATCH",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/managers/PASTE_MANAGER_ID_HERE/team?teamNumber=1",
-							"host": ["{{lms}}"],
-							"path": ["api", "managers", "PASTE_MANAGER_ID_HERE", "team"],
-							"query": [
-								{ "key": "teamNumber", "value": "1" }
-							]
-						}
-					}
-				}
-			]
-		},
-		{
-			"name": "Part E: Handover Notes",
-			"item": [
-				{
-					"name": "E1 - Save Handover Note (Fail 400 Not Approved)",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"taskName\": \"Weekly payroll run\",\n    \"instructions\": \"Run every Friday before noon\",\n    \"estimatedHours\": 3\n}",
-							"options": { "raw": { "language": "json" } }
-						},
-						"url": {
-							"raw": "{{lms}}/api/handover-notes/save?leaveRequestId=PASTE_SUBMITTED_REQUEST_ID",
-							"host": ["{{lms}}"],
-							"path": ["api", "handover-notes", "save"],
-							"query": [
-								{ "key": "leaveRequestId", "value": "PASTE_SUBMITTED_REQUEST_ID" }
-							]
-						}
-					}
-				},
-				{
-					"name": "E2 - Get Handover Notes by Employee",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/handover-notes/employee/EMP-0042",
-							"host": ["{{lms}}"],
-							"path": ["api", "handover-notes", "employee", "EMP-0042"]
-						}
-					}
-				},
-				{
-					"name": "E3 - Delete Leave Request (Fail 409 Has Notes)",
-					"request": {
-						"method": "DELETE",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/leave-requests/delete/PASTE_APPROVED_REQUEST_ID",
-							"host": ["{{lms}}"],
-							"path": ["api", "leave-requests", "delete", "PASTE_APPROVED_REQUEST_ID"]
-						}
-					}
-				}
-			]
-		},
-		{
-			"name": "Part F: Reports & Bonus",
-			"item": [
-				{
-					"name": "F1 - Leave Request Stats by Status",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/leave-requests/stats/by-status",
-							"host": ["{{lms}}"],
-							"path": ["api", "leave-requests", "stats", "by-status"]
-						}
-					}
-				},
-				{
-					"name": "F2 - Cancel Day Bulk Update",
-					"request": {
-						"method": "PATCH",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/leave-requests/cancel-day?managerId=PASTE_MANAGER_ID_HERE&date=2026-10-20",
-							"host": ["{{lms}}"],
-							"path": ["api", "leave-requests", "cancel-day"],
-							"query": [
-								{ "key": "managerId", "value": "PASTE_MANAGER_ID_HERE" },
-								{ "key": "date", "value": "2026-10-20" }
-							]
-						}
-					}
-				},
-				{
-					"name": "Bonus 1 - Dashboard Summary",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/dashboard/summary",
-							"host": ["{{lms}}"],
-							"path": ["api", "dashboard", "summary"]
-						}
-					}
-				},
-				{
-					"name": "Bonus 2 - Pagination",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{lms}}/api/leave-requests/page?page=0&size=5&sort=startDate,desc",
-							"host": ["{{lms}}"],
-							"path": ["api", "leave-requests", "page"],
-							"query": [
-								{ "key": "page", "value": "0" },
-								{ "key": "size", "value": "5" },
-								{ "key": "sort", "value": "startDate,desc" }
-							]
-						}
-					}
-				}
-			]
-		}
-	],
-	"variable": [
-		{
-			"key": "lms",
-			"value": "http://localhost:8080",
-			"type": "string"
-		}
-	]
+  "info": {
+    "name": "leave-management-system-midterm",
+    "description": "Ushindi Bihame Victoire - 27269 - INSY 8322 Leave Management System midterm.\n\nRun order: 1) Step 0 once (Collection Runner, empty database), 2) Parts A to F and Bonus in order. Each requirement has a success request and at least one failing case (400/404/409) where the paper defines one. Requests are named by their ID.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Dates are computed from today so the D1 rule (no past dates) never blocks the seed data.",
+          "const fmt = n => { const d = new Date(); d.setDate(d.getDate() + n); ",
+          "  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };",
+          "pm.collectionVariables.set('today', fmt(0));",
+          "for (let i = 1; i <= 12; i++) pm.collectionVariables.set('d' + i, fmt(i));",
+          "pm.collectionVariables.set('rangeEnd', fmt(60));"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "staffNumber",
+      "value": "EMP-0042"
+    },
+    {
+      "key": "fakeId",
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "key": "team1Id",
+      "value": ""
+    },
+    {
+      "key": "team2Id",
+      "value": ""
+    },
+    {
+      "key": "team3Id",
+      "value": ""
+    },
+    {
+      "key": "team4Id",
+      "value": ""
+    },
+    {
+      "key": "ltAnnualId",
+      "value": ""
+    },
+    {
+      "key": "ltSickId",
+      "value": ""
+    },
+    {
+      "key": "ltMaternityId",
+      "value": ""
+    },
+    {
+      "key": "ltStudyId",
+      "value": ""
+    },
+    {
+      "key": "emp1Id",
+      "value": ""
+    },
+    {
+      "key": "emp2Id",
+      "value": ""
+    },
+    {
+      "key": "emp3Id",
+      "value": ""
+    },
+    {
+      "key": "emp4Id",
+      "value": ""
+    },
+    {
+      "key": "emp5Id",
+      "value": ""
+    },
+    {
+      "key": "mgr1Id",
+      "value": ""
+    },
+    {
+      "key": "mgr2Id",
+      "value": ""
+    },
+    {
+      "key": "mgr3Id",
+      "value": ""
+    },
+    {
+      "key": "noteId",
+      "value": ""
+    },
+    {
+      "key": "a2LrId",
+      "value": ""
+    },
+    {
+      "key": "lr1Id",
+      "value": ""
+    },
+    {
+      "key": "lr2Id",
+      "value": ""
+    },
+    {
+      "key": "lr3Id",
+      "value": ""
+    },
+    {
+      "key": "lr4Id",
+      "value": ""
+    },
+    {
+      "key": "lr5Id",
+      "value": ""
+    },
+    {
+      "key": "lr6Id",
+      "value": ""
+    },
+    {
+      "key": "lr7Id",
+      "value": ""
+    },
+    {
+      "key": "lr8Id",
+      "value": ""
+    },
+    {
+      "key": "lr9Id",
+      "value": ""
+    },
+    {
+      "key": "lr10Id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Step 0 - Seed data (run once)",
+      "item": [
+        {
+          "name": "Step 0 - Save Team 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/teams/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "teams",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"teamNumber\": 1,\n  \"name\": \"Human Resources\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Team saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save Team 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/teams/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "teams",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"teamNumber\": 2,\n  \"name\": \"Finance\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Team saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save Team 3",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/teams/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "teams",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"teamNumber\": 3,\n  \"name\": \"IT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Team saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save Team 4",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/teams/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "teams",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"teamNumber\": 4,\n  \"name\": \"Operations\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Team saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save LeaveType Annual Leave",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-types/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-types",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Annual Leave\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave type saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save LeaveType Sick Leave",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-types/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-types",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sick Leave\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave type saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save LeaveType Maternity Leave",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-types/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-types",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Maternity Leave\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave type saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save LeaveType Study Leave",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-types/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-types",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Study Leave\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave type saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Load team and leave type ids",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/teams/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "teams",
+                "all"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "\npm.response.json().forEach(t => pm.collectionVariables.set('team' + t.teamNumber + 'Id', t.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Load leave type ids",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-types/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-types",
+                "all"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "\nconst m = {'Annual Leave':'ltAnnualId','Sick Leave':'ltSickId','Maternity Leave':'ltMaternityId','Study Leave':'ltStudyId'};\npm.response.json().forEach(x => { if (m[x.name]) pm.collectionVariables.set(m[x.name], x.id); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save Employee EMP-0042",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Uwimana\",\n  \"staffNumber\": \"EMP-0042\",\n  \"email\": \"alice.uwimana@company.rw\",\n  \"jobTitle\": \"Accountant\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Employee saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save Employee EMP-0043",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Brian\",\n  \"lastName\": \"Uwimana\",\n  \"staffNumber\": \"EMP-0043\",\n  \"email\": \"brian.uwimana@company.rw\",\n  \"jobTitle\": \"Developer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Employee saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save Employee EMP-0044",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Chantal\",\n  \"lastName\": \"Mukamana\",\n  \"staffNumber\": \"EMP-0044\",\n  \"email\": \"chantal.mukamana@company.rw\",\n  \"jobTitle\": \"HR Officer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Employee saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save Employee EMP-0045",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"David\",\n  \"lastName\": \"Habimana\",\n  \"staffNumber\": \"EMP-0045\",\n  \"email\": \"david.habimana@company.rw\",\n  \"jobTitle\": \"Analyst\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Employee saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save Employee EMP-0046",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Eric\",\n  \"lastName\": \"Nshuti\",\n  \"staffNumber\": \"EMP-0046\",\n  \"email\": \"eric.nshuti@company.rw\",\n  \"jobTitle\": \"Technician\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Employee saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save Manager Jean Mugabo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/managers/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Jean\",\n  \"lastName\": \"Mugabo\",\n  \"email\": \"jean.mugabo@company.rw\",\n  \"team\": {\n    \"id\": \"{{team1Id}}\"\n  },\n  \"leaveTypes\": [\n    {\n      \"id\": \"{{ltAnnualId}}\"\n    },\n    {\n      \"id\": \"{{ltSickId}}\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Manager saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save Manager Grace Ingabire",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/managers/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Grace\",\n  \"lastName\": \"Ingabire\",\n  \"email\": \"grace.ingabire@company.rw\",\n  \"team\": {\n    \"id\": \"{{team2Id}}\"\n  },\n  \"leaveTypes\": [\n    {\n      \"id\": \"{{ltAnnualId}}\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Manager saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save Manager Patrick Niyonzima",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/managers/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Patrick\",\n  \"lastName\": \"Niyonzima\",\n  \"email\": \"patrick.niyonzima@company.rw\",\n  \"team\": {\n    \"id\": \"{{team3Id}}\"\n  },\n  \"leaveTypes\": [\n    {\n      \"id\": \"{{ltMaternityId}}\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Manager saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Load employee ids",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "all"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "\nconst m = {'EMP-0042':'emp1Id','EMP-0043':'emp2Id','EMP-0044':'emp3Id','EMP-0045':'emp4Id','EMP-0046':'emp5Id'};\npm.response.json().forEach(x => { if (m[x.staffNumber]) pm.collectionVariables.set(m[x.staffNumber], x.id); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Load manager ids",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/managers/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "all"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "\nconst m = {'Jean':'mgr1Id','Grace':'mgr2Id','Patrick':'mgr3Id'};\npm.response.json().forEach(x => { if (m[x.firstName]) pm.collectionVariables.set(m[x.firstName], x.id); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save LeaveRequest seed-1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d1}}\",\n  \"days\": 3,\n  \"reason\": \"seed-1\",\n  \"status\": \"SUBMITTED\",\n  \"employee\": {\n    \"id\": \"{{emp1Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr1Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave request saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save LeaveRequest seed-2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d2}}\",\n  \"days\": 2,\n  \"reason\": \"seed-2\",\n  \"status\": \"SUBMITTED\",\n  \"employee\": {\n    \"id\": \"{{emp1Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr1Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave request saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save LeaveRequest seed-3",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d3}}\",\n  \"days\": 5,\n  \"reason\": \"seed-3\",\n  \"status\": \"SUBMITTED\",\n  \"employee\": {\n    \"id\": \"{{emp1Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr1Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave request saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save LeaveRequest seed-4",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d4}}\",\n  \"days\": 1,\n  \"reason\": \"seed-4\",\n  \"status\": \"SUBMITTED\",\n  \"employee\": {\n    \"id\": \"{{emp2Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr1Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave request saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save LeaveRequest seed-6",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d5}}\",\n  \"days\": 4,\n  \"reason\": \"seed-6\",\n  \"status\": \"SUBMITTED\",\n  \"employee\": {\n    \"id\": \"{{emp3Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr2Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave request saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save LeaveRequest seed-7",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d6}}\",\n  \"days\": 2,\n  \"reason\": \"seed-7\",\n  \"status\": \"SUBMITTED\",\n  \"employee\": {\n    \"id\": \"{{emp3Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr2Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave request saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save LeaveRequest seed-8",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d7}}\",\n  \"days\": 3,\n  \"reason\": \"seed-8\",\n  \"status\": \"SUBMITTED\",\n  \"employee\": {\n    \"id\": \"{{emp4Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr3Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave request saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save LeaveRequest seed-9",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d8}}\",\n  \"days\": 6,\n  \"reason\": \"seed-9\",\n  \"status\": \"SUBMITTED\",\n  \"employee\": {\n    \"id\": \"{{emp5Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr3Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave request saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save LeaveRequest seed-10",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d9}}\",\n  \"days\": 2,\n  \"reason\": \"seed-10\",\n  \"status\": \"SUBMITTED\",\n  \"employee\": {\n    \"id\": \"{{emp4Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr2Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave request saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Load leave request ids",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "all"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "\npm.response.json().forEach(x => { const k = /^seed-(\\d+)$/.exec(x.reason || ''); if (k) pm.collectionVariables.set('lr' + k[1] + 'Id', x.id); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Set seed-1 to IN_REVIEW",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/{{lr1Id}}/status?status=IN_REVIEW",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "{{lr1Id}}",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "IN_REVIEW"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Set seed-1 to APPROVED",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/{{lr1Id}}/status?status=APPROVED",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "{{lr1Id}}",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "APPROVED"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Set seed-3 to IN_REVIEW",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/{{lr3Id}}/status?status=IN_REVIEW",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "{{lr3Id}}",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "IN_REVIEW"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Set seed-4 to REJECTED",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/{{lr4Id}}/status?status=REJECTED",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "{{lr4Id}}",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "REJECTED"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Set seed-7 to IN_REVIEW",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/{{lr7Id}}/status?status=IN_REVIEW",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "{{lr7Id}}",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "IN_REVIEW"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Set seed-7 to APPROVED",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/{{lr7Id}}/status?status=APPROVED",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "{{lr7Id}}",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "APPROVED"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Set seed-9 to IN_REVIEW",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/{{lr9Id}}/status?status=IN_REVIEW",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "{{lr9Id}}",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "IN_REVIEW"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Save LeaveRequest seed-5 (same manager and date as seed-4, which is REJECTED)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d4}}\",\n  \"days\": 2,\n  \"reason\": \"seed-5\",\n  \"status\": \"SUBMITTED\",\n  \"employee\": {\n    \"id\": \"{{emp2Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr1Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave request saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Step 0 - Reload leave request ids",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "all"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "\npm.response.json().forEach(x => { const k = /^seed-(\\d+)$/.exec(x.reason || ''); if (k) pm.collectionVariables.set('lr' + k[1] + 'Id', x.id); });"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Enters the seed data of Step 0 through your own save endpoints and stores every id in collection variables."
+    },
+    {
+      "name": "Part A - Domain model and CRUD",
+      "item": [
+        {
+          "name": "A1 - Managers JSON (team and leaveTypes shown)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/managers/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "all"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A1 - LeaveTypes JSON (no managers: no loop)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-types/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-types",
+                "all"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('LeaveType hides managers', () => pm.response.json().forEach(x => pm.expect(x).to.not.have.property('managers')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A2 - GET all teams",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/teams/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "teams",
+                "all"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A2 - GET all employees",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "all"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A2 - GET all leave-requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "all"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A2 - POST save leave request (temp)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d11}}\",\n  \"days\": 1,\n  \"reason\": \"a2-temp\",\n  \"status\": \"SUBMITTED\",\n  \"employee\": {\n    \"id\": \"{{emp2Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr3Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave request saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A2 - GET all (find temp id)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "all"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const t = pm.response.json().find(x => x.reason === 'a2-temp'); if (t) pm.collectionVariables.set('a2LrId', t.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A2 - GET leave request by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/{{a2LrId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "{{a2LrId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A2 - GET by id unknown (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/{{fakeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "{{fakeId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"The leave request with that id does not exist\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A2 - PUT update leave request",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/update/{{a2LrId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "update",
+                "{{a2LrId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d11}}\",\n  \"days\": 2,\n  \"reason\": \"a2-temp-updated\",\n  \"status\": \"SUBMITTED\",\n  \"employee\": {\n    \"id\": \"{{emp2Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr3Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A2 - PUT update unknown (404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/update/{{fakeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "update",
+                "{{fakeId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d11}}\",\n  \"days\": 2,\n  \"reason\": \"x\",\n  \"status\": \"SUBMITTED\",\n  \"employee\": {\n    \"id\": \"{{emp2Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr3Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"The leave request with that id does not exist\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A2 - DELETE leave request",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/delete/{{a2LrId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "delete",
+                "{{a2LrId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A2 - DELETE unknown (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/delete/{{fakeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "delete",
+                "{{fakeId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"The leave request with that id does not exist\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Part B - Derived queries",
+      "item": [
+        {
+          "name": "B1 - Employees by lastName (case-insensitive)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/by-last-name?lastName=UWIMANA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "by-last-name"
+              ],
+              "query": [
+                {
+                  "key": "lastName",
+                  "value": "UWIMANA"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Sorted by firstName', () => { const n = pm.response.json().map(e => e.firstName); pm.expect(n).to.eql([...n].sort()); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B1 - Employees by lastName (nobody: empty list)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/by-last-name?lastName=Nobody",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "by-last-name"
+              ],
+              "query": [
+                {
+                  "key": "lastName",
+                  "value": "Nobody"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Empty list', () => pm.expect(pm.response.json()).to.eql([]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B2 - Leave requests by status SUBMITTED",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/by-status?status=SUBMITTED",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "by-status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "SUBMITTED"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B2 - Leave requests by status APPROVED",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/by-status?status=APPROVED",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "by-status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "APPROVED"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B3 - Leave requests between dates (inclusive)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/between?start={{today}}&end={{rangeEnd}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "between"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "{{today}}"
+                },
+                {
+                  "key": "end",
+                  "value": "{{rangeEnd}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Part C - JPQL with joins",
+      "item": [
+        {
+          "name": "C1 - Managers by leave type (annual)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/managers/by-leave-type?name=annual",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "by-leave-type"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "annual"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C2 - Free teams (team 4)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/teams/free",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "teams",
+                "free"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C3 - Unused leave types (Study Leave)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-types/unused",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-types",
+                "unused"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C4 - Employees of a manager",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/of-manager/{{mgr1Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "of-manager",
+                "{{mgr1Id}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C4 - Employees of manager unknown (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/of-manager/{{fakeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "of-manager",
+                "{{fakeId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"The manager with that id does not exist\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Part D - Business rules",
+      "item": [
+        {
+          "name": "D1 - Safe save (success 201, status forced to SUBMITTED)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d12}}\",\n  \"days\": 2,\n  \"reason\": \"d1-success\",\n  \"status\": \"APPROVED\",\n  \"employee\": {\n    \"id\": \"{{emp4Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr3Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave request saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D1 - Safe save (past date 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"2020-01-01\",\n  \"days\": 2,\n  \"reason\": \"past\",\n  \"employee\": {\n    \"id\": \"{{emp1Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr1Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave request date cannot be in the past\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D1 - Safe save (manager already booked 409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{d1}}\",\n  \"days\": 2,\n  \"reason\": \"conflict\",\n  \"status\": \"SUBMITTED\",\n  \"employee\": {\n    \"id\": \"{{emp4Id}}\"\n  },\n  \"manager\": {\n    \"id\": \"{{mgr1Id}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Manager already has a leave request starting on that date\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D2 - Status flow (SUBMITTED to IN_REVIEW 200)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/{{lr10Id}}/status?status=IN_REVIEW",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "{{lr10Id}}",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "IN_REVIEW"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave request status updated successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D2 - Status flow (APPROVED to SUBMITTED 400)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/{{lr1Id}}/status?status=SUBMITTED",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "{{lr1Id}}",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "SUBMITTED"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Cannot change status from APPROVED to SUBMITTED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D2 - Status flow (unknown id 404)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/{{fakeId}}/status?status=IN_REVIEW",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "{{fakeId}}",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "IN_REVIEW"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"The leave request with that id does not exist\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D3 - Add leave type to manager (Sick to manager 3, 200)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/managers/{{mgr3Id}}/leave-types/{{ltSickId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "{{mgr3Id}}",
+                "leave-types",
+                "{{ltSickId}}"
+              ]
+            },
+            "description": "Run once. On a second run this returns 409, which is correct."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Leave type added to the manager\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D3 - Add leave type (already has it 409)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/managers/{{mgr1Id}}/leave-types/{{ltAnnualId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "{{mgr1Id}}",
+                "leave-types",
+                "{{ltAnnualId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"The manager already has that leave type\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D3 - Add leave type (unknown manager 404)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/managers/{{fakeId}}/leave-types/{{ltAnnualId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "{{fakeId}}",
+                "leave-types",
+                "{{ltAnnualId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"The manager with that id does not exist\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D3 - Add leave type (unknown leave type 404)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/managers/{{mgr1Id}}/leave-types/{{fakeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "{{mgr1Id}}",
+                "leave-types",
+                "{{fakeId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"That leave type does not exist\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D4 - Move manager to another team (manager 3 to team 4, 200)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/managers/{{mgr3Id}}/team?teamNumber=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "{{mgr3Id}}",
+                "team"
+              ],
+              "query": [
+                {
+                  "key": "teamNumber",
+                  "value": "4"
+                }
+              ]
+            },
+            "description": "Afterwards run C2: team 3 is now free."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Team changed successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D4 - Move manager (team taken 409)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/managers/{{mgr2Id}}/team?teamNumber=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "{{mgr2Id}}",
+                "team"
+              ],
+              "query": [
+                {
+                  "key": "teamNumber",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"That team is taken by another manager\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D4 - Move manager (unknown manager 404)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/managers/{{fakeId}}/team?teamNumber=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "{{fakeId}}",
+                "team"
+              ],
+              "query": [
+                {
+                  "key": "teamNumber",
+                  "value": "4"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"The manager with that id does not exist\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D4 - Move manager (unknown team 404)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/managers/{{mgr1Id}}/team?teamNumber=99",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "{{mgr1Id}}",
+                "team"
+              ],
+              "query": [
+                {
+                  "key": "teamNumber",
+                  "value": "99"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"The team with that teamNumber does not exist\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Part E - HandoverNote",
+      "item": [
+        {
+          "name": "E1 - Write handover note (APPROVED request 201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/handover-notes/save?leaveRequestId={{lr1Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "handover-notes",
+                "save"
+              ],
+              "query": [
+                {
+                  "key": "leaveRequestId",
+                  "value": "{{lr1Id}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"taskName\": \"Weekly payroll run\",\n  \"instructions\": \"Run every Friday before noon\",\n  \"estimatedHours\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Handover note saved successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E1 - Write handover note (not APPROVED 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/handover-notes/save?leaveRequestId={{lr2Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "handover-notes",
+                "save"
+              ],
+              "query": [
+                {
+                  "key": "leaveRequestId",
+                  "value": "{{lr2Id}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"taskName\": \"Weekly payroll run\",\n  \"instructions\": \"Run every Friday before noon\",\n  \"estimatedHours\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Handover notes are only for APPROVED leave requests\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E1 - Write handover note (unknown request 404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/handover-notes/save?leaveRequestId={{fakeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "handover-notes",
+                "save"
+              ],
+              "query": [
+                {
+                  "key": "leaveRequestId",
+                  "value": "{{fakeId}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"taskName\": \"Weekly payroll run\",\n  \"instructions\": \"Run every Friday before noon\",\n  \"estimatedHours\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"The leave request with that id does not exist\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E2 - Handover note history of EMP-0042",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/handover-notes/employee/{{staffNumber}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "handover-notes",
+                "employee",
+                "{{staffNumber}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const a = pm.response.json(); if (a.length) pm.collectionVariables.set('noteId', a[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E2 - Handover note history (no notes: empty list)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/handover-notes/employee/EMP-0046",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "handover-notes",
+                "employee",
+                "EMP-0046"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Empty list', () => pm.expect(pm.response.json()).to.eql([]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E3 - Delete leave request with notes (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/delete/{{lr1Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "delete",
+                "{{lr1Id}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"That leave request has handover notes, delete them first\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E3 - Delete handover note (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/handover-notes/delete/{{noteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "handover-notes",
+                "delete",
+                "{{noteId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"Handover note deleted successfully\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E3 - Delete handover note again (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/handover-notes/delete/{{noteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "handover-notes",
+                "delete",
+                "{{noteId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"The handover note with that id does not exist\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Part F - Reports and bulk updates",
+      "item": [
+        {
+          "name": "F1 - Leave requests per status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/stats/by-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "stats",
+                "by-status"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Rows are [status, count]', () => pm.response.json().forEach(r => pm.expect(r).to.have.lengthOf(2)));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "F2 - Manager absent (cancel day for manager 1)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/cancel-day?managerId={{mgr1Id}}&date={{d4}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "cancel-day"
+              ],
+              "query": [
+                {
+                  "key": "managerId",
+                  "value": "{{mgr1Id}}"
+                },
+                {
+                  "key": "date",
+                  "value": "{{d4}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Message has a number', () => pm.expect(pm.response.text()).to.match(/^\\d+ leave requests cancelled$/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "F2 - Manager absent (no match: 0 cancelled)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/cancel-day?managerId={{fakeId}}&date={{d4}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "cancel-day"
+              ],
+              "query": [
+                {
+                  "key": "managerId",
+                  "value": "{{fakeId}}"
+                },
+                {
+                  "key": "date",
+                  "value": "{{d4}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Message matches', () => pm.expect(pm.response.text()).to.include(\"0 leave requests cancelled\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bonus",
+      "item": [
+        {
+          "name": "Bonus 1 - Dashboard summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dashboard/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dashboard",
+                "summary"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Has the six keys', () => pm.expect(pm.response.json()).to.have.all.keys('employees','managers','freeTeams','requestsToday','submitted','handoverNotes'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bonus 2 - Leave requests page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/leave-requests/page?page=0&size=5&sort=startDate,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "leave-requests",
+                "page"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                },
+                {
+                  "key": "sort",
+                  "value": "startDate,desc"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Shows totals', () => { const j = pm.response.json(); const p = j.page || j; pm.expect(p).to.have.property('totalElements'); pm.expect(p).to.have.property('totalPages'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -19,7 +19,6 @@ public class HandoverNoteController {
         this.handoverNoteService = handoverNoteService;
     }
 
-    // E1
     @PostMapping("/save")
     public ResponseEntity<String> save(@RequestParam UUID leaveRequestId, @RequestBody HandoverNote handoverNote) {
         String message = handoverNoteService.saveHandoverNote(leaveRequestId, handoverNote);
