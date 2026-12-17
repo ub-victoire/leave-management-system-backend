@@ -114,7 +114,6 @@ public class ManagerService {
         m.setFirstName(manager.getFirstName());
         m.setLastName(manager.getLastName());
         m.setEmail(manager.getEmail());
-        m.setTeam(manager.getTeam());
 
         managerRepository.save(m);
         return Optional.of(m);

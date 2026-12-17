@@ -29,7 +29,6 @@ function EmployeePage() {
   const [isError, setIsError] = useState(false)
 
   async function loadEmployees() {
-    setLoading(true)
     try {
       const response = await getAllEmployees()
       setEmployees(response.data)
@@ -75,6 +74,7 @@ function EmployeePage() {
       setIsError(false)
       cancelEdit()
       setSearchText('')
+      setLoading(true)
       await loadEmployees()
     } catch (error) {
       setMessage(readError(error))
@@ -100,6 +100,7 @@ function EmployeePage() {
 
   async function showAll() {
     setSearchText('')
+    setLoading(true)
     await loadEmployees()
   }
 
@@ -109,6 +110,7 @@ function EmployeePage() {
       const response = await deleteEmployee(id)
       setMessage(readMessage(response.data))
       setIsError(false)
+      setLoading(true)
       await loadEmployees()
     } catch (error) {
       setMessage(readError(error))

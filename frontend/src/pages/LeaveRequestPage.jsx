@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { readError, readMessage } from '../api/api'
 import Notice from '../components/Notice'
@@ -6,6 +6,7 @@ import PageHeading from '../components/PageHeading'
 import {
   deleteLeaveRequest,
   getAllLeaveRequests,
+  getLeaveRequestsBetween,
   getLeaveRequestsByStatus,
   updateLeaveRequestStatus,
 } from '../services/leaveRequestService'
@@ -22,16 +23,19 @@ function LeaveRequestPage() {
   const location = useLocation()
   const [requests, setRequests] = useState([])
   const [status, setStatus] = useState('All')
+  const [dateRange, setDateRange] = useState({ start: '', end: '' })
+  const [appliedDateRange, setAppliedDateRange] = useState(null)
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState(location.state?.message || '')
   const [isError, setIsError] = useState(false)
 
-  async function loadRequests() {
-    setLoading(true)
+  const loadRequests = useCallback(async () => {
     try {
-      const response = status === 'All'
-        ? await getAllLeaveRequests()
-        : await getLeaveRequestsByStatus(status)
+      const response = appliedDateRange
+        ? await getLeaveRequestsBetween(appliedDateRange.start, appliedDateRange.end)
+        : status === 'All'
+          ? await getAllLeaveRequests()
+          : await getLeaveRequestsByStatus(status)
       setRequests(response.data)
     } catch (error) {
       setMessage(readError(error))
@@ -39,19 +43,55 @@ function LeaveRequestPage() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [appliedDateRange, status])
 
   useEffect(() => {
     loadRequests()
-  }, [status])
+  }, [loadRequests])
+
+  function handleStatusFilterChange(event) {
+    setLoading(true)
+    setStatus(event.target.value)
+    setAppliedDateRange(null)
+  }
+
+  function handleDateRangeChange(event) {
+    setDateRange({ ...dateRange, [event.target.name]: event.target.value })
+  }
+
+  function handleDateRangeSubmit(event) {
+    event.preventDefault()
+    if (!dateRange.start || !dateRange.end) {
+      setMessage('Choose both a start date and an end date.')
+      setIsError(true)
+      return
+    }
+    if (dateRange.start > dateRange.end) {
+      setMessage('Start date must be on or before end date.')
+      setIsError(true)
+      return
+    }
+
+    setMessage('')
+    setIsError(false)
+    setLoading(true)
+    setAppliedDateRange({ ...dateRange })
+  }
+
+  function clearDateRange() {
+    setLoading(true)
+    setAppliedDateRange(null)
+  }
 
   async function handleStatusChange(id, nextStatus) {
+    setLoading(true)
     try {
       const response = await updateLeaveRequestStatus(id, nextStatus)
       setMessage(readMessage(response.data))
       setIsError(false)
       await loadRequests()
     } catch (error) {
+      setLoading(false)
       setMessage(readError(error))
       setIsError(true)
     }
@@ -59,12 +99,14 @@ function LeaveRequestPage() {
 
   async function handleDelete(id) {
     if (!window.confirm('Delete this leave request?')) return
+    setLoading(true)
     try {
       const response = await deleteLeaveRequest(id)
       setMessage(readMessage(response.data))
       setIsError(false)
       await loadRequests()
     } catch (error) {
+      setLoading(false)
       setMessage(readError(error))
       setIsError(true)
     }
@@ -88,12 +130,47 @@ function LeaveRequestPage() {
           id="status-filter"
           className="form-control"
           value={status}
-          onChange={(event) => setStatus(event.target.value)}
+          onChange={handleStatusFilterChange}
+          disabled={Boolean(appliedDateRange)}
         >
           <option value="All">All</option>
           {statuses.map((value) => <option key={value} value={value}>{value}</option>)}
         </select>
       </div>
+      <form onSubmit={handleDateRangeSubmit} className="mb-5 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-end">
+        <label>
+          <span className="field-label">From date</span>
+          <input
+            className="form-control"
+            type="date"
+            name="start"
+            value={dateRange.start}
+            onChange={handleDateRangeChange}
+            required
+          />
+        </label>
+        <label>
+          <span className="field-label">To date</span>
+          <input
+            className="form-control"
+            type="date"
+            name="end"
+            value={dateRange.end}
+            onChange={handleDateRangeChange}
+            required
+          />
+        </label>
+        <button type="submit" className="button-secondary">Show date range</button>
+        {appliedDateRange && (
+          <button
+            type="button"
+            className="button-secondary"
+            onClick={clearDateRange}
+          >
+            Clear date range
+          </button>
+        )}
+      </form>
       {loading ? (
         <p className="text-sm text-slate-500">Loading...</p>
       ) : (

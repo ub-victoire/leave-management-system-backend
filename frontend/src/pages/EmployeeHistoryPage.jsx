@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { readError, readMessage } from '../api/api'
 import Notice from '../components/Notice'
@@ -15,8 +15,7 @@ function EmployeeHistoryPage() {
   const [message, setMessage] = useState('')
   const [isError, setIsError] = useState(false)
 
-  async function loadNotes() {
-    setLoading(true)
+  const loadNotes = useCallback(async () => {
     try {
       const response = await getEmployeeHandoverNotes(staffNumber)
       setNotes(response.data)
@@ -26,11 +25,11 @@ function EmployeeHistoryPage() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [staffNumber])
 
   useEffect(() => {
     loadNotes()
-  }, [staffNumber])
+  }, [loadNotes])
 
   async function handleDelete(id) {
     if (!window.confirm('Delete this handover note?')) return
@@ -38,6 +37,7 @@ function EmployeeHistoryPage() {
       const response = await deleteHandoverNote(id)
       setMessage(readMessage(response.data))
       setIsError(false)
+      setLoading(true)
       await loadNotes()
     } catch (error) {
       setMessage(readError(error))

@@ -21,7 +21,6 @@ function TeamPage() {
   const [isError, setIsError] = useState(false)
 
   async function loadTeams(loadFree = false) {
-    setLoading(true)
     try {
       const response = loadFree ? await getFreeTeams() : await getAllTeams()
       setTeams(response.data)
@@ -31,6 +30,11 @@ function TeamPage() {
     } finally {
       setLoading(false)
     }
+  }
+
+  function showTeams(loadFree = false) {
+    setLoading(true)
+    loadTeams(loadFree)
   }
 
   useEffect(() => {
@@ -61,6 +65,7 @@ function TeamPage() {
       setMessage(readMessage(response.data))
       setIsError(false)
       cancelEdit()
+      setLoading(true)
       await loadTeams()
     } catch (error) {
       setMessage(readError(error))
@@ -74,6 +79,7 @@ function TeamPage() {
       const response = await deleteTeam(id)
       setMessage(readMessage(response.data))
       setIsError(false)
+      setLoading(true)
       await loadTeams()
     } catch (error) {
       setMessage(readError(error))
@@ -86,10 +92,10 @@ function TeamPage() {
       <PageHeading title="Teams" description="View all teams or the teams without an assigned manager." />
       <Notice message={message} error={isError} />
       <div className="mb-4 flex flex-wrap gap-2">
-        <button className="button-secondary" onClick={() => loadTeams()}>
+        <button className="button-secondary" onClick={() => showTeams()}>
           All teams
         </button>
-        <button className="button-secondary" onClick={() => loadTeams(true)}>
+        <button className="button-secondary" onClick={() => showTeams(true)}>
           Free teams
         </button>
       </div>

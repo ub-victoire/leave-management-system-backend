@@ -32,3 +32,17 @@ GRANT ALL PRIVILEGES ON DATABASE leave_management_db TO leave_user;
 ```
 
 3. The API will start on `http://localhost:8080`
+
+### Running the Frontend
+
+In another terminal:
+
+```shell
+cd frontend
+npm install
+npm run dev
+```
+
+The React application will be available at `http://localhost:5173` and calls the API at
+`http://localhost:8080/api` by default. See [frontend/README.md](frontend/README.md) for the frontend
+setup details.

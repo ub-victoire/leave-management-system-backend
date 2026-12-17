@@ -13,9 +13,9 @@ import java.util.UUID;
 @Repository
 public interface ManagerRepository extends JpaRepository<Manager, UUID> {
 
-    @Query("SELECT m FROM Manager m JOIN m.leaveTypes lt WHERE LOWER(lt.name) = LOWER(:name)")
+    @Query("SELECT DISTINCT m FROM Manager m JOIN m.leaveTypes lt " +
+        "WHERE LOWER(lt.name) LIKE LOWER(CONCAT('%', :name, '%'))")
     List<Manager> findManagersByLeaveTypeName(@Param("name") String name);
 
-    // D4: Check if a specific team is already taken by a manager
     boolean existsByTeam(Team team);
 }

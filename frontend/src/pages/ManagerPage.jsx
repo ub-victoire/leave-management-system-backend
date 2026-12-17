@@ -21,7 +21,6 @@ function ManagerPage() {
   const [isError, setIsError] = useState(false)
 
   async function loadManagers() {
-    setLoading(true)
     try {
       const response = await getAllManagers()
       setManagers(response.data)
@@ -64,6 +63,7 @@ function ManagerPage() {
       setMessage(readMessage(response.data))
       setIsError(false)
       cancelEdit()
+      setLoading(true)
       await loadManagers()
     } catch (error) {
       setMessage(readError(error))
@@ -77,6 +77,7 @@ function ManagerPage() {
       const response = await deleteManager(id)
       setMessage(readMessage(response.data))
       setIsError(false)
+      setLoading(true)
       await loadManagers()
     } catch (error) {
       setMessage(readError(error))

@@ -20,7 +20,6 @@ function LeaveTypePage() {
   const [isError, setIsError] = useState(false)
 
   async function loadLeaveTypes() {
-    setLoading(true)
     try {
       const response = await getAllLeaveTypes()
       setLeaveTypes(response.data)
@@ -55,6 +54,7 @@ function LeaveTypePage() {
       setMessage(readMessage(response.data))
       setIsError(false)
       cancelEdit()
+      setLoading(true)
       await loadLeaveTypes()
     } catch (error) {
       setMessage(readError(error))
@@ -68,6 +68,7 @@ function LeaveTypePage() {
       const response = await deleteLeaveType(id)
       setMessage(readMessage(response.data))
       setIsError(false)
+      setLoading(true)
       await loadLeaveTypes()
     } catch (error) {
       setMessage(readError(error))
